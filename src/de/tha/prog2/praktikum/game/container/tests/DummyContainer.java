@@ -1,11 +1,14 @@
 package de.tha.prog2.praktikum.game.container.tests;
 
 import de.tha.prog2.praktikum.game.container.Container;
+
 import java.util.ArrayList;
 
-
+import java.util.*
+;
 public class DummyContainer implements Container {
-	private java.util.List<Object> arrayList = new ArrayList<>();
+	
+	private List<Object> arrayList = new ArrayList<>();
 	
 	@Override
 	public boolean add(Object o) {
@@ -27,27 +30,13 @@ public class DummyContainer implements Container {
 		return arrayList.remove(o);
 	}
 
-	@Override
-	public void clear() {
-		// TODO Auto-generated method stub
-		
-	}
+	
+//	@Override
+//    public Iterator<Object> iterator() {
+//        // Muss in Blatt 4 implementiert werden. Hier kann es null zurückgeben 
+//        // oder eine einfache leere Implementierung nutzen, um Compilefehler zu vermeiden,
+//        // falls Sie Iterable bereits im Container Interface hinzugefügt haben.
+//        return null; 
+//    }
 
-	@Override
-	public boolean contains(Object o) {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
-	@Override
-	public Object[] toArray() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public boolean isEmpty() {
-		// TODO Auto-generated method stub
-		return false;
-	}
 }
