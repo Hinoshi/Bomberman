@@ -44,7 +44,20 @@ public interface Container {
 	/**
 	 * Removes all elements from the container
 	 */
-	void clear();
+	default void clear() {
+		
+		// Nutzt get() und remove() des Interfaces, um alle Elemente zu löschen.
+		
+        // Läuft, solange der Container nicht leer ist.
+		
+        while (size() > 0) {
+        	
+            // Holt das erste Element und versucht es zu entfernen
+        	
+            remove(get(0));
+            
+        }
+	}
 	
 	/**
 	 * Checks if the object is contained in the container. The container 
@@ -53,17 +66,44 @@ public interface Container {
 	 * @param o Object to search for in the container
 	 * @return true if the object is in the container, false otherwise
 	 */
-	boolean contains(Object o);
+	default boolean contains(Object o) {
+		
+		// Nutzt size() und get(i) des Interfaces
+        for (int i = 0; i < size(); i++) {
+        	
+            if (o.equals(get(i))) { // Prüft auf Gleichheit
+            	
+                return true;
+            }
+        }
+        return false;
+	}
 	
 	/**
 	 * Converts the container content to an array an returns the array
 	 * @return Array containing all elements in the container
 	 */
-	Object[] toArray();
+	default Object[] toArray() {
+		
+		Object[] array = new Object[size()];
+		
+        for (int i = 0; i < size(); i++) {
+        	
+            array[i] = get(i);
+            
+        }
+        
+        return array;
+	}
 	
 	/**
 	 * Checks if the container contains any elements
 	 * @return true if container is empty, false otherwise
 	 */
-    boolean isEmpty();
+  default  boolean isEmpty() {
+	  
+		return size() == 0;
+	}
+
+	public String toString();
 }
