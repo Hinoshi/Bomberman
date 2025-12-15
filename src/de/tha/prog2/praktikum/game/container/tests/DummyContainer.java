@@ -8,26 +8,26 @@ import java.util.*
 ;
 public class DummyContainer implements Container {
 	
-	private List<Object> arrayList = new ArrayList<>();
+	private List<Object> data = new ArrayList<>();
 	
 	@Override
 	public boolean add(Object o) {
-		return arrayList.add(o);
+		return data.add(o);
 	}
 
 	@Override
 	public Object get(int i) {
-		return arrayList.get(i);
+		return data.get(i);
 	}
 
 	@Override
 	public int size() {
-		return arrayList.size();
+		return data.size();
 	}
 
 	@Override
 	public boolean remove(Object o) {
-		return arrayList.remove(o);
+		return data.remove(o);
 	}
 
 	
